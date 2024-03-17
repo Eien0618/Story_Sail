@@ -1,31 +1,38 @@
 import React from "react";
-import { StyleSheet, Text, View, FlatList } from "react-native";
+import { StyleSheet, Text, View, FlatList, Pressable } from "react-native";
 import { Image } from "expo-image";
 import { Link } from "expo-router";
+import { router } from "expo-router";
 
 const Recommendations = () => {
 	const data = [
 		{
+			id: 1,
 			title: "The art of war",
 			image: require("../../assets/home/carousel/1.jpg"),
 		},
 		{
+			id: 2,
 			title: "The Alchemist",
 			image: require("../../assets/home/carousel/2.jpg"),
 		},
 		{
+			id: 3,
 			title: "The Great Gatsby",
 			image: require("../../assets/home/carousel/3.jpg"),
 		},
 		{
+			id: 4,
 			title: "The Catcher in the Rye",
 			image: require("../../assets/home/carousel/4.jpg"),
 		},
 		{
+			id: 5,
 			title: "The Hobbit",
 			image: require("../../assets/home/carousel/5.jpg"),
 		},
 		{
+			id: 6,
 			title: "The Hitchhiker's Guide to the Galaxy",
 			image: require("../../assets/home/carousel/6.jpg"),
 		},
@@ -40,7 +47,7 @@ const Recommendations = () => {
 					margin: 10,
 				}}
 			>
-				<Text style={styles.headingText}>Recommended</Text>
+				<Text style={styles.headingText}>Trending 🔥</Text>
 				<Link href="/explore">
 					<Text style={styles.LinkText}>See More</Text>
 				</Link>
@@ -48,7 +55,10 @@ const Recommendations = () => {
 			<FlatList
 				data={data}
 				renderItem={({ item }) => (
-					<View
+					<Pressable
+						onPress={() => {
+							router.navigate(`/home/${item.id}`);
+						}}
 						style={{
 							width: 275,
 							margin: 10,
@@ -70,7 +80,7 @@ const Recommendations = () => {
 							/>
 						</View>
 						<Text style={styles.ImageText}>{item.title}</Text>
-					</View>
+					</Pressable>
 				)}
 				horizontal
 				showsHorizontalScrollIndicator={false}
@@ -86,6 +96,7 @@ const styles = StyleSheet.create({
 	container: {
 		flex: 1,
 		backgroundColor: "#fcfffd",
+		paddingBottom: 20,
 	},
 	headingText: {
 		fontSize: 24,
@@ -99,6 +110,7 @@ const styles = StyleSheet.create({
 		color: "blue",
 	},
 	ImageText: {
+		paddingTop: 10,
 		fontSize: 18,
 		fontWeight: "500",
 		textAlign: "center",
